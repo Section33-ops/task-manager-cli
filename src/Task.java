@@ -1,10 +1,10 @@
 public class Task {
     private final String taskName;
-    private String taskStatus;
+    private TaskStatus taskStatus;
     private static int id = 0;
     private final int gameId;
 
-    Task(String taskName, String taskStatus) {
+    Task(String taskName, TaskStatus taskStatus) {
         id++;
         gameId = id;
         this.taskName = taskName;
@@ -15,11 +15,11 @@ public class Task {
         return taskName;
     }
 
-    public String getTaskStatus() {
+    public TaskStatus getTaskStatus() {
         return taskStatus;
     }
 
-    public void setTaskStatus(String taskStatus) {
+    public void setTaskStatus(TaskStatus taskStatus) {
         this.taskStatus = taskStatus;
     }
 

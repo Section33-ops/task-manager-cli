@@ -32,7 +32,8 @@ public class Main {
         String taskName = scanner.nextLine();
 
         System.out.print("Task Status (1. Completed | 2. Not Completed | 3. Ongoing): ");
-        String taskStatus = scanner.nextLine();
+        int taskStatusId = Integer.parseInt(scanner.nextLine());
+        TaskStatus taskStatus = TaskStatus.getTaskFromId(taskStatusId);
 
         taskManager.addTask(taskName, taskStatus);
     }
