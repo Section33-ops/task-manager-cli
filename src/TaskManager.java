@@ -11,22 +11,14 @@ public class TaskManager {
     }
 
     public boolean removeTask(String taskName) {
-        if (tasks.isEmpty()) {
-            return false;
-        }
-
-        Task taskToRemove = tasks.get(1);
-
         for (Task task : tasks.values()) {
             if (task.getTaskName().equalsIgnoreCase(taskName)) {
-                taskToRemove = task;
-                continue;
+                tasks.remove(task.getTaskId());
+                return true;
             }
-                return false;
         }
 
-        tasks.remove(taskToRemove.getTaskId());
-        return true;
+        return false;
     }
 
     public Map<Integer, Task> getAllTasks() {
@@ -34,21 +26,14 @@ public class TaskManager {
     }
 
     public boolean updateTaskStatus(String taskName, TaskStatus taskStatus) {
-        if (tasks.isEmpty()) {
-            return false;
-        }
-
-        Task taskToUpdate = tasks.get(0);
-
         for (Task task : tasks.values()) {
             if (task.getTaskName().equalsIgnoreCase(taskName)) {
                 task.setTaskStatus(taskStatus);
-                continue;
+                return true;
             }
-                return false;
         }
 
-        return true;
+        return false;
     }
 
 
