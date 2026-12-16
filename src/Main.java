@@ -4,6 +4,7 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        TaskManager taskManager = new TaskManager();
 
         boolean isRunning = true;
 
@@ -15,13 +16,25 @@ public class Main {
             int usrChoice = Integer.parseInt(scanner.nextLine());
 
             switch (usrChoice) {
-                case 1 -> System.out.println("Add task");
+                case 1 -> addTask(scanner, taskManager);
                 case 2 -> System.out.println("Remove task");
                 case 3 -> System.out.println("View tasks");
                 case 4 -> isRunning = false;
                 default -> System.out.println("Invalid option. Please choose an option between 1 and 4.");
             }
         }
+    }
+
+    public static void addTask(Scanner scanner, TaskManager taskManager) {
+        System.out.println("Add Task");
+
+        System.out.print("Task name: ");
+        String taskName = scanner.nextLine();
+
+        System.out.print("Task Status (1. Completed | 2. Not Completed | 3. Ongoing): ");
+        String taskStatus = scanner.nextLine();
+
+        taskManager.addTask(taskName, taskStatus);
     }
 
 }
