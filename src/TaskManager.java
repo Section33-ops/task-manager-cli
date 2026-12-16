@@ -9,7 +9,27 @@ public class TaskManager {
         saveTask(task);
     }
 
+    public boolean removeTask(String taskName) {
+        if (tasks.isEmpty()) {
+            return false;
+        }
+
+        Task taskToRemove = tasks.get(0);
+
+        for (Task task : tasks.values()) {
+            if (task.getTaskName().equalsIgnoreCase(taskName)) {
+                taskToRemove = task;
+                break;
+            } else {
+                return false;
+            }
+        }
+
+        tasks.remove(taskToRemove.getTaskId());
+        return true;
+    }
+
     private void saveTask(Task task) {
-        tasks.put(task.getGameId(), task);
+        tasks.put(task.getTaskId(), task);
     }
 }

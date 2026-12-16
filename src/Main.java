@@ -17,7 +17,7 @@ public class Main {
 
             switch (usrChoice) {
                 case 1 -> addTask(scanner, taskManager);
-                case 2 -> System.out.println("Remove task");
+                case 2 -> removeTask(scanner, taskManager);
                 case 3 -> System.out.println("View tasks");
                 case 4 -> isRunning = false;
                 default -> System.out.println("Invalid option. Please choose an option between 1 and 4.");
@@ -36,6 +36,21 @@ public class Main {
         TaskStatus taskStatus = TaskStatus.getTaskFromId(taskStatusId);
 
         taskManager.addTask(taskName, taskStatus);
+    }
+
+    public static void removeTask(Scanner scanner, TaskManager taskManager) {
+        System.out.println("Remove Task");
+
+        System.out.print("Task name: ");
+        String taskName = scanner.nextLine();
+
+        boolean removeTask = taskManager.removeTask(taskName);
+
+        if (removeTask) {
+            System.out.println(taskName + " task removed");
+        } else {
+            System.out.println("Task Not Found");
+        }
     }
 
 }

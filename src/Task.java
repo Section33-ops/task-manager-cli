@@ -2,11 +2,11 @@ public class Task {
     private final String taskName;
     private TaskStatus taskStatus;
     private static int id = 0;
-    private final int gameId;
+    private final int taskId;
 
     Task(String taskName, TaskStatus taskStatus) {
         id++;
-        gameId = id;
+        taskId = id;
         this.taskName = taskName;
         this.taskStatus = taskStatus;
     }
@@ -23,8 +23,8 @@ public class Task {
         this.taskStatus = taskStatus;
     }
 
-    public int getGameId() {
-        return gameId;
+    public int getTaskId() {
+        return taskId;
     }
 
     @Override
