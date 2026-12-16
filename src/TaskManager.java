@@ -15,15 +15,14 @@ public class TaskManager {
             return false;
         }
 
-        Task taskToRemove = tasks.get(0);
+        Task taskToRemove = tasks.get(1);
 
         for (Task task : tasks.values()) {
             if (task.getTaskName().equalsIgnoreCase(taskName)) {
                 taskToRemove = task;
-                break;
-            } else {
-                return false;
+                continue;
             }
+                return false;
         }
 
         tasks.remove(taskToRemove.getTaskId());
@@ -44,10 +43,9 @@ public class TaskManager {
         for (Task task : tasks.values()) {
             if (task.getTaskName().equalsIgnoreCase(taskName)) {
                 task.setTaskStatus(taskStatus);
-                break;
-            } else {
-                return false;
+                continue;
             }
+                return false;
         }
 
         return true;
