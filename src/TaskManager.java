@@ -1,4 +1,5 @@
 import java.util.HashMap;
+import java.util.Map;
 
 public class TaskManager {
     HashMap<Integer, Task> tasks = new HashMap<>();
@@ -28,6 +29,11 @@ public class TaskManager {
         tasks.remove(taskToRemove.getTaskId());
         return true;
     }
+
+    public Map<Integer, Task> getAllTasks() {
+        return Map.copyOf(tasks);
+    }
+
 
     private void saveTask(Task task) {
         tasks.put(task.getTaskId(), task);

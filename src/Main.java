@@ -1,3 +1,4 @@
+import java.util.Map;
 import java.util.Scanner;
 
 public class Main {
@@ -18,7 +19,7 @@ public class Main {
             switch (usrChoice) {
                 case 1 -> addTask(scanner, taskManager);
                 case 2 -> removeTask(scanner, taskManager);
-                case 3 -> System.out.println("View tasks");
+                case 3 -> viewTasks(taskManager);
                 case 4 -> isRunning = false;
                 default -> System.out.println("Invalid option. Please choose an option between 1 and 4.");
             }
@@ -50,6 +51,19 @@ public class Main {
             System.out.println(taskName + " task removed");
         } else {
             System.out.println("Task Not Found");
+        }
+    }
+
+    public static void viewTasks(TaskManager taskManager) {
+        Map<Integer, Task> tasks = taskManager.getAllTasks();
+
+        if (tasks.isEmpty()) {
+            System.out.println("No tasks yet");
+            return;
+        }
+
+        for (Task task : tasks.values()) {
+            System.out.println(task + "\n");
         }
     }
 
