@@ -12,9 +12,9 @@ public class Main {
         System.out.println("Welcome to task manager cli.");
 
         while (isRunning) {
-            System.out.println("Please select an option( 1 - 4 )");
+            System.out.println("Please select an option( 1 - 5 )");
             System.out.println("1. Add task | 2. Remove tasks | 3. View tasks | 4. Update task | 5. Quit");
-            int usrChoice = intInputValidator(scanner, 1, 4);
+            int usrChoice = intInputValidator(scanner, 1, 5);
 
             switch (usrChoice) {
                 case 1 -> addTask(scanner, taskManager);
