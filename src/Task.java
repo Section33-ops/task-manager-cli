@@ -1,8 +1,8 @@
 public class Task {
-    final String taskName;
-    String taskStatus;
+    private final String taskName;
+    private String taskStatus;
     private static int id = 0;
-    int gameId;
+    private final int gameId;
 
     Task(String taskName, String taskStatus) {
         id++;
