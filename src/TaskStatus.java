@@ -1,13 +1,19 @@
 public enum TaskStatus {
-    COMPLETED(1), NOT_COMPLETED(2), ONGOING(3);
+    COMPLETED(1, "Completed"), NOT_COMPLETED(2, "Not Completed"), ONGOING(3, "Ongoing");
     private final int taskId;
+    private final String taskStatusDisplay;
 
-    TaskStatus(int taskId) {
+    TaskStatus(int taskId, String taskStatusDisplay) {
         this.taskId = taskId;
+        this.taskStatusDisplay = taskStatusDisplay;
     }
 
     public int getTaskId() {
         return taskId;
+    }
+
+    public String getTaskStatusDisplay() {
+        return taskStatusDisplay;
     }
 
     public static TaskStatus getTaskFromId(int id) {
@@ -17,5 +23,9 @@ public enum TaskStatus {
             }
         }
         return NOT_COMPLETED;
+    }
+
+    public String toString() {
+        return this.taskStatusDisplay;
     }
 }
