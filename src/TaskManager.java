@@ -34,6 +34,25 @@ public class TaskManager {
         return Map.copyOf(tasks);
     }
 
+    public boolean updateTaskStatus(String taskName, TaskStatus taskStatus) {
+        if (tasks.isEmpty()) {
+            return false;
+        }
+
+        Task taskToUpdate = tasks.get(0);
+
+        for (Task task : tasks.values()) {
+            if (task.getTaskName().equalsIgnoreCase(taskName)) {
+                task.setTaskStatus(taskStatus);
+                break;
+            } else {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
 
     private void saveTask(Task task) {
         tasks.put(task.getTaskId(), task);
