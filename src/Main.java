@@ -14,7 +14,7 @@ public class Main {
         while (isRunning) {
             System.out.println("Please select an option( 1 - 4 )");
             System.out.println("1. Add task | 2. Remove tasks | 3. View tasks | 4. Quit");
-            int usrChoice = Integer.parseInt(scanner.nextLine());
+            int usrChoice = intInputValidator(scanner, 1, 4);
 
             switch (usrChoice) {
                 case 1 -> addTask(scanner, taskManager);
@@ -33,7 +33,7 @@ public class Main {
         String taskName = scanner.nextLine();
 
         System.out.print("Task Status (1. Completed | 2. Not Completed | 3. Ongoing): ");
-        int taskStatusId = Integer.parseInt(scanner.nextLine());
+        int taskStatusId = intInputValidator(scanner, 1, 3);
         TaskStatus taskStatus = TaskStatus.getTaskFromId(taskStatusId);
 
         taskManager.addTask(taskName, taskStatus);
@@ -64,6 +64,28 @@ public class Main {
 
         for (Task task : tasks.values()) {
             System.out.println(task + "\n");
+        }
+    }
+
+    public static int intInputValidator(Scanner scanner) {
+        while (true) {
+            try {
+                return Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number");
+            }
+        }
+    }
+
+    private static int intInputValidator(Scanner scanner, int min, int max) {
+
+        while (true) {
+            int intValue = intInputValidator(scanner);
+            if (intValue < min | intValue > max) {
+                System.out.println("Please enter a value between " + min + " and " + max);
+                continue;
+            }
+            return intValue;
         }
     }
 
