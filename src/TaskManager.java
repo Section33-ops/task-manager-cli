@@ -2,7 +2,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TaskManager {
-    HashMap<Integer, Task> tasks = new HashMap<>();
+    private final HashMap<Integer, Task> tasks = new HashMap<>();
 
     public void addTask(String taskName, TaskStatus taskStatus) {
         Task task = new Task(taskName, taskStatus);
