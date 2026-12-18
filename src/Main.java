@@ -5,7 +5,7 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        TaskManager taskManager = new TaskManager();
+        TaskRepository taskManager = new TaskManager();
 
         boolean isRunning = true;
 
@@ -27,7 +27,7 @@ public class Main {
         }
     }
 
-    public static void addTask(Scanner scanner, TaskManager taskManager) {
+    public static void addTask(Scanner scanner, TaskRepository taskManager) {
         System.out.println("Add Task");
 
         System.out.print("Task name: ");
@@ -40,7 +40,7 @@ public class Main {
         taskManager.addTask(taskName, taskStatus);
     }
 
-    public static void removeTask(Scanner scanner, TaskManager taskManager) {
+    public static void removeTask(Scanner scanner, TaskRepository taskManager) {
         System.out.println("Remove Task");
 
         System.out.print("Task name: ");
@@ -55,7 +55,7 @@ public class Main {
         }
     }
 
-    public static void viewTasks(TaskManager taskManager) {
+    public static void viewTasks(TaskRepository taskManager) {
         Map<Integer, Task> tasks = taskManager.getAllTasks();
 
         if (tasks.isEmpty()) {
@@ -68,7 +68,7 @@ public class Main {
         }
     }
 
-    public static void updateTask(Scanner scanner, TaskManager taskManager) {
+    public static void updateTask(Scanner scanner, TaskRepository taskManager) {
         System.out.println("Update Task");
 
         System.out.print("Task name: ");

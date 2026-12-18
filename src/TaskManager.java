@@ -1,7 +1,7 @@
 import java.util.HashMap;
 import java.util.Map;
 
-public class TaskManager {
+public class TaskManager implements TaskRepository {
     private final HashMap<Integer, Task> tasks = new HashMap<>();
 
     public void addTask(String taskName, TaskStatus taskStatus) {
